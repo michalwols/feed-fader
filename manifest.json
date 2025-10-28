@@ -1,15 +1,39 @@
 {
   "manifest_version": 3,
-  "name": "Feed Fader",
-  "version": "1.0",
-  "description": "Fades out posts you've already seen",
+  "name": "FeedFader",
+  "version": "2.0",
+  "description": "Fades out posts you've already seen with keyword filtering",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
   "content_scripts": [
     {
       "matches": ["https://twitter.com/*", "https://x.com/*"],
-      "js": ["x.js"],
+      "js": ["shared.js", "x.js"],
       "css": ["x.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://news.ycombinator.com/*"],
+      "js": ["shared.js", "hackernews.js"],
+      "css": ["hackernews.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://*.reddit.com/*"],
+      "js": ["shared.js", "reddit.js"],
+      "css": ["reddit.css"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": ["https://*.youtube.com/*"],
+      "js": ["shared.js", "youtube.js"],
+      "css": ["youtube.css"],
       "run_at": "document_end"
     }
   ],
-  "permissions": ["storage"]
+  "permissions": ["storage"],
+  "options_page": "options.html"
 }

@@ -1,0 +1,16 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B9FED"/>
+      <stop offset="100%" stop-color="#4A7FC7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+
+  <!-- Three bars representing feed items with fade effect -->
+  <rect x="20" y="30" width="88" height="18" rx="4" fill="white" opacity="1"/>
+  <rect x="20" y="55" width="88" height="18" rx="4" fill="white" opacity="0.5"/>
+  <rect x="20" y="80" width="88" height="18" rx="4" fill="white" opacity="0.25"/>
+</svg>

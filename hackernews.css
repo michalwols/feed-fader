@@ -1,0 +1,30 @@
+.seen-story {
+  opacity: 0.3;
+  filter: grayscale(100%);
+  transition: opacity 0.3s ease-in-out, filter 0.3s ease-in-out;
+  will-change: opacity, filter;
+}
+
+.seen-story:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+  transition: opacity 0.3s ease-in-out, filter 0.3s ease-in-out;
+}
+
+/* Also fade the metadata row */
+.seen-story + tr {
+  opacity: 0.3;
+  filter: grayscale(100%);
+  transition: opacity 0.3s ease-in-out, filter 0.3s ease-in-out;
+}
+
+.seen-story:hover + tr {
+  opacity: 1;
+  filter: grayscale(0%);
+  transition: opacity 0.3s ease-in-out, filter 0.3s ease-in-out;
+}
+
+/* Override any other transitions */
+tr.athing {
+  transition: none !important;
+}
