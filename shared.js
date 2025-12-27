@@ -6,6 +6,7 @@ class FeedFader {
     this.newSeenUrls = new Set();
     this.hiddenUrls = new Set();
     this.keywords = [];
+    this.pendingSemanticCheck = new Map(); // Items waiting for semantic check
     this.init();
   }
 
@@ -82,6 +83,8 @@ class FeedFader {
   }
 
   processItems(items) {
+    const itemsForSemanticCheck = [];
+
     for (const item of items) {
       const url = this.config.getIdentifier(item);
       if (!url) continue;
@@ -104,6 +107,11 @@ class FeedFader {
         continue;
       }
 
+      // Queue for semantic check if enabled
+      if (typeof semanticFilter !== 'undefined' && semanticFilter.enabled) {
+        itemsForSemanticCheck.push({ item, text, url });
+      }
+
       // Check if already seen
       if (localStorage.getItem(url)) {
         if (!this.newSeenUrls.has(url)) {
@@ -112,6 +120,30 @@ class FeedFader {
       } else {
         this.newSeenUrls.add(url);
         localStorage.setItem(url, Date.now() / 1000);
+      }
+    }
+
+    // Process semantic filtering asynchronously
+    if (itemsForSemanticCheck.length > 0) {
+      this.processSemanticFiltering(itemsForSemanticCheck);
+    }
+  }
+
+  async processSemanticFiltering(items) {
+    if (typeof semanticFilter === 'undefined') return;
+
+    for (const { item, text, url } of items) {
+      // Skip if already hidden
+      if (item.style.display === 'none') continue;
+
+      try {
+        const shouldHide = await semanticFilter.shouldFilter(text);
+        if (shouldHide) {
+          item.style.display = 'none';
+          console.log(`[FeedFader] Semantically filtered: ${url}`);
+        }
+      } catch (error) {
+        console.error('[FeedFader] Semantic filter error:', error);
       }
     }
   }

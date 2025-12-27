@@ -1,12 +1,13 @@
 # FeedFader
 
-A Chrome extension that fades out posts you've already seen across multiple platforms, with keyword filtering support.
+A Chrome extension that fades out posts you've already seen across multiple platforms, with keyword filtering and AI-powered semantic filtering support.
 
 ## Features
 
 - **Multi-Platform Support**: Works on HackerNews, Reddit, YouTube, and X/Twitter
 - **Visual Fade Effect**: Seen content appears at 30% opacity and grayscale
 - **Keyword Filtering**: Completely hide posts containing specific keywords
+- **Semantic Filtering (AI-Powered)**: Filter content using natural language descriptions
 - **Smart Hiding**: Click "hide" on posts to filter them without loading replacements
 - **Automatic Cleanup**: Entries older than 7 days are automatically removed
 - **Persistent Storage**: Remembers what you've seen across sessions
@@ -27,6 +28,25 @@ A Chrome extension that fades out posts you've already seen across multiple plat
 2. Select "Options"
 3. Add keywords you want to filter out
 4. Posts containing those keywords will be completely hidden
+
+### Semantic Filtering (AI-Powered)
+
+Use natural language to describe content you want to filter - the AI understands meaning, not just exact words:
+
+1. Open the FeedFader options page
+2. Enable "Semantic Filtering" toggle
+3. Add filter descriptions like:
+   - "Political arguments and debates"
+   - "Cryptocurrency promotions and trading advice"
+   - "Rage-bait and outrage content"
+   - "Clickbait headlines"
+4. Adjust the sensitivity threshold (lower = more aggressive filtering)
+
+**How it works:**
+- Uses a small cross-encoder model (~22MB) that runs locally in your browser
+- Model is loaded on-demand when semantic filtering is enabled
+- No data is sent to external servers - all processing happens locally
+- Based on [Xenova/ms-marco-MiniLM-L-6-v2](https://huggingface.co/Xenova/ms-marco-MiniLM-L-6-v2)
 
 ### Hiding Posts
 

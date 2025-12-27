@@ -1,35 +1,39 @@
 {
   "manifest_version": 3,
   "name": "FeedFader",
-  "version": "2.0",
-  "description": "Fades out posts you've already seen with keyword filtering",
+  "version": "2.1",
+  "description": "Fades out posts you've already seen with keyword and AI-powered semantic filtering",
   "icons": {
     "16": "icon16.png",
     "48": "icon48.png",
     "128": "icon128.png"
   },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
   "content_scripts": [
     {
       "matches": ["https://twitter.com/*", "https://x.com/*"],
-      "js": ["shared.js", "x.js"],
+      "js": ["semantic.js", "shared.js", "x.js"],
       "css": ["x.css"],
       "run_at": "document_end"
     },
     {
       "matches": ["https://news.ycombinator.com/*"],
-      "js": ["shared.js", "hackernews.js"],
+      "js": ["semantic.js", "shared.js", "hackernews.js"],
       "css": ["hackernews.css"],
       "run_at": "document_end"
     },
     {
       "matches": ["https://*.reddit.com/*"],
-      "js": ["shared.js", "reddit.js"],
+      "js": ["semantic.js", "shared.js", "reddit.js"],
       "css": ["reddit.css"],
       "run_at": "document_end"
     },
     {
       "matches": ["https://*.youtube.com/*"],
-      "js": ["shared.js", "youtube.js"],
+      "js": ["semantic.js", "shared.js", "youtube.js"],
       "css": ["youtube.css"],
       "run_at": "document_end"
     }
